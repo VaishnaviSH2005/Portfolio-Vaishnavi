@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaishnavi S H, AI and full-stack developer</title>
+<meta name="description" content="Vaishnavi S H is an AI and ML undergraduate (CGPA 9.0) who builds web, mobile and machine learning software. Interning at HellCraftTech, Bengaluru.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230c0c0c'/><circle cx='16' cy='16' r='9' fill='%23b600a8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+<div class="loader" id="loader" role="status" aria-label="Loading. Click to skip.">
+  <div class="sign"><p>Vaishnavi S H</p></div>
+</div>
+
+<main>
+  <header class="hero" id="top">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <h1 class="shine">Hi, i’m Vaishnavi</h1>
+    <div class="orb" id="orb">
+      <canvas id="blob" aria-hidden="true"></canvas>
+      <img id="photo" src="photo.jpg" alt="Vaishnavi S H">
+    </div>
+    <div class="hero-foot">
+      <p>An AI and ML student building web apps, mobile apps and the models behind them</p>
+      <div class="hero-actions">
+        <button type="button" class="ghost" id="quickOpen">30-second view</button>
+        <a class="pill magnet" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="skills" aria-label="Skills">
+    <div class="marquee" id="rowA"></div>
+    <div class="marquee reverse" id="rowB"></div>
+    <p class="proof" id="proof" aria-live="polite">Tap an icon to see where I used it.</p>
+  </section>
+
+  <section class="about" id="about">
+    <i class="shape s1" aria-hidden="true"></i><i class="shape s2" aria-hidden="true"></i>
+    <i class="shape s3" aria-hidden="true"></i><i class="shape s4" aria-hidden="true"></i>
+    <h2 class="shine">About me</h2>
+    <p class="ink" id="ink">I’m doing my B.E. in AI and ML at Bapuji Institute, Davanagere, with a 9.0 CGPA, and I’ve been interning at HellCraftTech since December 2025. I like the whole path: the data, the model, the API and the screen someone actually taps. Let’s create something useful together.</p>
+    <a class="pill magnet" href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Download resume</a>
+  </section>
+
+  <section class="sheet light experience" id="experience">
+    <h2>Experience</h2>
+    <ol class="numbered">
+      <li class="rise"><b>01</b><div><h3>AI Engineer Intern</h3><p>HellCraftTech, Bengaluru. December 2025 to July 2026</p><ul><li>Built web and mobile apps with Next.js, React and React Native, and REST APIs with Node.js.</li><li>Added ML features with OpenCV, Scikit-Learn and Pandas, plus real-time push notifications.</li><li>Worked on RAG-style retrieval using text embeddings, vector similarity and LLM APIs.</li><li>Helped test, debug and speed up web and mobile platforms.</li></ul></div></li>
+      <li class="rise"><b>02</b><div><h3>Full Stack Developer Intern</h3><p>HellCraftTech, Bengaluru. July 2026 to now</p><ul><li>Learning microservices by breaking a monolithic project into independent services.</li><li>Learning and implementing Supabase for the backend and database.</li></ul></div></li>
+    </ol>
+  </section>
+
+  <section class="sheet dark projects" id="projects">
+    <h2 class="shine">Projects</h2>
+    <div class="deck">
+
+      <article class="card">
+        <header><b>01</b><div><small>Web and mobile</small><h3>School ERP System</h3></div><span class="tag">Next.js, PostgreSQL, React Native</span></header>
+        <p>QR attendance, timetables, exams and academic workflows, secured with NextAuth, JWT sessions and role-based access.</p>
+        <div class="card-grid erp">
+          <div class="tile-box phone">
+            <div class="qr" id="qr" aria-hidden="true"><i class="laser"></i></div>
+            <p id="scanStatus" aria-live="polite">Ready to scan</p>
+            <button type="button" class="mini" id="scanBtn">Scan attendance</button>
+          </div>
+          <div class="tile-box console">
+            <div class="roles" role="group" aria-label="View as">
+              <button type="button" data-role="admin" aria-pressed="true">Admin</button>
+              <button type="button" data-role="teacher" aria-pressed="false">Teacher</button>
+              <button type="button" data-role="student" aria-pressed="false">Student</button>
+            </div>
+            <ul class="modules">
+              <li data-for="admin teacher student">Timetable</li>
+              <li data-for="admin teacher student">Exams</li>
+              <li data-for="admin teacher">Mark attendance</li>
+              <li data-for="admin">Manage users</li>
+            </ul>
+            <p class="count"><b id="present">0</b> of 40 present</p>
+            <div class="seats" id="seats" aria-hidden="true"></div>
+            <p class="fine">Demo with made-up data and example role rules.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <header><b>02</b><div><small>Machine learning</small><h3>AI Financial Survival Agent</h3></div><span class="tag">Python, Scikit-Learn, FastAPI</span></header>
+        <p>Reads a small business’s financial data, spots unusual cash flow, classifies the risk and raises alerts on a dashboard.</p>
+        <div class="tile-box">
+          <div class="chart-top">
+            <label for="sens">Caution <input type="range" id="sens" min="1" max="10" value="5"></label>
+            <p class="risk" id="risk" aria-live="polite"></p>
+          </div>
+          <svg id="chart" viewBox="0 0 1000 340" role="img" aria-label="Weekly net cash flow with unusual weeks circled"></svg>
+          <p id="explain" class="explain">Move your pointer along the line to read a week.</p>
+          <p class="fine">Sample numbers and a simple rule, to show the idea.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <header><b>03</b><div><small>Internship work</small><h3>Semantic search</h3></div><span class="tag">Embeddings, vector search, LLM APIs</span></header>
+        <p>RAG-style retrieval that finds notes by meaning. Pick a question and the closest matches light up.</p>
+        <div class="card-grid vector">
+          <div class="tile-box">
+            <div class="queries" role="group" aria-label="Sample questions">
+              <button type="button" data-q="0" aria-pressed="true">I was absent today</button>
+              <button type="button" data-q="1" aria-pressed="false">When is my test?</button>
+              <button type="button" data-q="2" aria-pressed="false">Money is running low</button>
+            </div>
+            <ol class="matches" id="matches" aria-live="polite"></ol>
+            <p class="fine">Illustration with hand-placed points. No client data.</p>
+          </div>
+          <div class="tile-box"><svg id="space" viewBox="0 0 520 400" role="img" aria-label="Lines join the question to its three nearest notes"></svg></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet light education" id="education">
+    <h2>Education</h2>
+    <ol class="schools">
+      <li class="rise">
+        <div><h3>Bapuji Institute of Engineering and Technology, Davanagere</h3><p>B.E. in Artificial Intelligence and Machine Learning</p><time>2023 to 2027</time></div>
+        <p class="score">9.0 CGPA</p>
+        <i style="--fill:0.9" aria-hidden="true"></i>
+      </li>
+      <li class="rise">
+        <div><h3>PACE Pre-University College, Haveri</h3><p>Karnataka State Board, PUC</p><time>2021 to 2023</time></div>
+        <p class="score">93.2%</p>
+        <i style="--fill:0.932" aria-hidden="true"></i>
+      </li>
+      <li class="rise">
+        <div><h3>St. Anne’s School, Haveri</h3><p>ICSE, SSLC</p><time>2020 to 2021</time></div>
+        <p class="score">88%</p>
+        <i style="--fill:0.88" aria-hidden="true"></i>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sheet dark certificates" id="certificates">
+    <h2 class="shine">Certificates</h2>
+    <div class="marquee cards"><div class="belt"><article><time>IBM SkillsBuild, August 2025</time><h3>Generative AI for Software Development</h3><p>Certificate in using generative AI to build software.</p></article><article><time>Workshop certificate</time><h3>Generative AI and multiple AI tools</h3><p>Hands-on training in prompt engineering and AI-assisted development.</p></article><article><time>SkillVex</time><h3>Advanced Java</h3><p>OOP, collections, exception handling and multithreading.</p></article></div></div>
+    <div class="marquee cards reverse"><div class="belt"><article><time>October 2025</time><h3>RV College Ideathon</h3><p>Certificate of participation, Bangalore.</p></article><article><time>October 2025</time><h3>AI for Future Workforce</h3><p>Workshop certificate of participation.</p></article><article><time>National level</time><h3>Hackathons</h3><p>Active participant in AI, ML and full-stack hackathons.</p></article></div></div>
+  </section>
+
+  <section class="sheet light contact" id="contact">
+    <div class="contact-grid">
+      <div>
+        <h2>Let’s get in touch</h2>
+        <a class="mail" id="mail" href="mailto:vaishnavish0956@gmail.com">vaishnavish0956@gmail.com</a>
+        <button type="button" class="copy" id="copy">Copy email</button>
+      </div>
+      <form id="form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+        <label class="wide">Message<textarea name="message" rows="3" required></textarea></label>
+        <button class="pill magnet wide">Write the email</button>
+        <p class="fine wide">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <p class="foot-name shine">Vaishnavi S H</p>
+      <p><a href="https://www.linkedin.com/in/vaishnavi-s-h-58813b372/" target="_blank" rel="noopener">LinkedIn</a><br><a href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Resume</a></p>
+      <p>Bengaluru, Karnataka<br>English, Kannada, Hindi</p>
+    </div>
+    <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </footer>
+</main>
+
+<dialog id="quick" aria-labelledby="quickTitle">
+  <h2 id="quickTitle">Vaishnavi in 30 seconds</h2>
+  <dl>
+    <dt>Studying</dt><dd>B.E. AI and ML, 9.0 CGPA, graduating 2027</dd>
+    <dt>Working</dt><dd>Full Stack Developer Intern at HellCraftTech, previously AI Engineer Intern there</dd>
+    <dt>Built</dt><dd>A school ERP (web and mobile) and a cash flow risk agent for small businesses</dd>
+    <dt>Knows</dt><dd>Python, TypeScript, Java, Next.js, React Native, Node.js, PostgreSQL, Scikit-Learn, RAG</dd>
+    <dt>Email</dt><dd><a href="mailto:vaishnavish0956@gmail.com">vaishnavish0956@gmail.com</a></dd>
+  </dl>
+  <form method="dialog"><button class="pill">Close</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
