@@ -23,6 +23,7 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
     </nav>
     <h1 class="shine">Hi, i’m Vaishnavi</h1>
@@ -49,15 +50,15 @@
     <i class="shape s1" aria-hidden="true"></i><i class="shape s2" aria-hidden="true"></i>
     <i class="shape s3" aria-hidden="true"></i><i class="shape s4" aria-hidden="true"></i>
     <h2 class="shine">About me</h2>
-    <p class="ink" id="ink">I’m doing my B.E. in AI and ML at Bapuji Institute, Davanagere, with a 9.0 CGPA, and I’ve been interning at HellCraftTech since December 2025. I like the whole path: the data, the model, the API and the screen someone actually taps. Let’s create something useful together.</p>
-    <a class="pill magnet" href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Download resume</a>
+    <p class="ink" id="ink">I’m doing my B.E. in AI and ML at Bapuji Institute, Davanagere, with a 9.0 CGPA, and I’ve been interning at HellCraftTech since December 2025. I like the whole path: the data, the model, the API and the screen someone actually taps. Around two months in sales also gave me strong communication skills. Let’s create something useful together.</p>
+    <div class="resume-actions"><a class="ghost" href="resume.pdf" target="_blank" rel="noopener">View resume</a><a class="pill magnet" href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Download resume</a></div>
   </section>
 
   <section class="sheet light experience" id="experience">
     <h2>Experience</h2>
     <ol class="numbered">
-      <li class="rise"><b>01</b><div><h3>AI Engineer Intern</h3><p>HellCraftTech, Bengaluru. December 2025 to July 2026</p><ul><li>Built web and mobile apps with Next.js, React and React Native, and REST APIs with Node.js.</li><li>Added ML features with OpenCV, Scikit-Learn and Pandas, plus real-time push notifications.</li><li>Worked on RAG-style retrieval using text embeddings, vector similarity and LLM APIs.</li><li>Helped test, debug and speed up web and mobile platforms.</li></ul></div></li>
-      <li class="rise"><b>02</b><div><h3>Full Stack Developer Intern</h3><p>HellCraftTech, Bengaluru. July 2026 to now</p><ul><li>Learning microservices by breaking a monolithic project into independent services.</li><li>Learning and implementing Supabase for the backend and database.</li></ul></div></li>
+      <li class="rise"><b>01</b><div><h3>AI Engineer Intern</h3><p><a class="company" href="https://hellcraft.in/" target="_blank" rel="noopener">HellCraftTech</a>, Bengaluru. December 2025 to July 2026</p><ul><li>Built web and mobile apps with Next.js, React and React Native, and REST APIs with Node.js.</li><li>Added ML features with OpenCV, Scikit-Learn and Pandas, plus real-time push notifications.</li><li>Worked on RAG-style retrieval using text embeddings, vector similarity and LLM APIs.</li><li>Helped test, debug and speed up web and mobile platforms.</li></ul></div></li>
+      <li class="rise"><b>02</b><div><h3>Full Stack Developer Intern and Team Lead</h3><p><a class="company" href="https://hellcraft.in/" target="_blank" rel="noopener">HellCraftTech</a>, Bengaluru. July 2026 to now</p><ul><li>Guiding and mentoring junior interns, supporting them with their development tasks.</li><li>Learning microservices by breaking a monolithic project into independent services.</li><li>Learning and implementing Supabase for the backend and database.</li></ul></div></li>
     </ol>
   </section>
 
@@ -66,7 +67,59 @@
     <div class="deck">
 
       <article class="card">
-        <header><b>01</b><div><small>Web and mobile</small><h3>School ERP System</h3></div><span class="tag">Next.js, PostgreSQL, React Native</span></header>
+        <header><b>01</b><div><small>Multi-tenant SaaS</small><h3>CafeSync</h3></div><a class="tag" href="https://github.com/VaishnaviSH2005/Cafesync" target="_blank" rel="noopener">View code</a></header>
+        <p>Software for cafés and restaurants: QR table ordering, kitchen display, GST billing, printing, reservations and reports, with each café’s data kept apart by PostgreSQL Row-Level Security. Built with Next.js, TypeScript, Prisma, Auth.js and Tailwind.</p>
+        <div class="card-grid cafe">
+          <div class="tile-box">
+            <p class="box-title">Table 4 menu</p>
+            <div class="menu" id="menu">
+              <button type="button" data-price="40">Filter coffee <span>₹40</span></button>
+              <button type="button" data-price="90">Masala dosa <span>₹90</span></button>
+              <button type="button" data-price="60">Idli vada <span>₹60</span></button>
+            </div>
+          </div>
+          <div class="tile-box">
+            <p class="box-title">Kitchen display</p>
+            <ul class="ticket" id="ticket"></ul>
+            <button type="button" class="mini" id="advance" disabled>Start cooking</button>
+          </div>
+          <div class="tile-box">
+            <p class="box-title">Bill</p>
+            <dl class="bill"><dt>Items</dt><dd id="sub">₹0.00</dd><dt>CGST 2.5%</dt><dd id="cgst">₹0.00</dd><dt>SGST 2.5%</dt><dd id="sgst">₹0.00</dd><dt>Total</dt><dd id="total">₹0.00</dd></dl>
+          </div>
+        </div>
+        <p class="fine">Demo with a made-up menu.</p>
+      </article>
+
+      <article class="card">
+        <header><b>02</b><div><small>AI in healthcare</small><h3>Clinic Scribe</h3></div><a class="tag" href="https://github.com/VaishnaviSH2005/Clinic---Scribe" target="_blank" rel="noopener">View code</a></header>
+        <p>Turns a doctor and patient conversation into live captions, a transcript and a SOAP note that the doctor reviews and approves. Built with Next.js, FastAPI, PostgreSQL, Redis, Whisper and the Claude API.</p>
+        <div class="card-grid vector">
+          <div class="tile-box">
+            <p class="box-title">Conversation</p>
+            <ul class="talk" id="talk">
+              <li><b>Doctor</b> What brings you in today?</li>
+              <li><b>Patient</b> A sore throat and mild fever for two days.</li>
+              <li><b>Doctor</b> Your throat looks red. Temperature is 100.4 °F.</li>
+              <li><b>Doctor</b> Rest, warm fluids, and come back if it gets worse.</li>
+            </ul>
+            <button type="button" class="mini" id="write">Write the note</button>
+          </div>
+          <div class="tile-box">
+            <p class="box-title">SOAP note</p>
+            <dl class="soap" id="soap">
+              <dt>Subjective</dt><dd>Sore throat and mild fever, 2 days.</dd>
+              <dt>Objective</dt><dd>Throat red. Temperature 100.4 °F.</dd>
+              <dt>Assessment</dt><dd>Likely throat infection, for doctor to confirm.</dd>
+              <dt>Plan</dt><dd>Rest, warm fluids, return if worse.</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="fine">A scripted example, not a live model and not medical advice.</p>
+      </article>
+
+      <article class="card">
+        <header><b>03</b><div><small>Web and mobile</small><h3>School ERP System</h3></div><span class="tag">Next.js, PostgreSQL, React Native</span></header>
         <p>QR attendance, timetables, exams and academic workflows, secured with NextAuth, JWT sessions and role-based access.</p>
         <div class="card-grid erp">
           <div class="tile-box phone">
@@ -94,7 +147,7 @@
       </article>
 
       <article class="card">
-        <header><b>02</b><div><small>Machine learning</small><h3>AI Financial Survival Agent</h3></div><span class="tag">Python, Scikit-Learn, FastAPI</span></header>
+        <header><b>04</b><div><small>Machine learning</small><h3>AI Financial Survival Agent</h3></div><span class="tag">Python, Scikit-Learn, FastAPI</span></header>
         <p>Reads a small business’s financial data, spots unusual cash flow, classifies the risk and raises alerts on a dashboard.</p>
         <div class="tile-box">
           <div class="chart-top">
@@ -108,7 +161,7 @@
       </article>
 
       <article class="card">
-        <header><b>03</b><div><small>Internship work</small><h3>Semantic search</h3></div><span class="tag">Embeddings, vector search, LLM APIs</span></header>
+        <header><b>05</b><div><small>Internship work</small><h3>Semantic search</h3></div><span class="tag">Embeddings, vector search, LLM APIs</span></header>
         <p>RAG-style retrieval that finds notes by meaning. Pick a question and the closest matches light up.</p>
         <div class="card-grid vector">
           <div class="tile-box">
@@ -149,8 +202,35 @@
 
   <section class="sheet dark certificates" id="certificates">
     <h2 class="shine">Certificates</h2>
-    <div class="marquee cards"><div class="belt"><article><time>IBM SkillsBuild, August 2025</time><h3>Generative AI for Software Development</h3><p>Certificate in using generative AI to build software.</p></article><article><time>Workshop certificate</time><h3>Generative AI and multiple AI tools</h3><p>Hands-on training in prompt engineering and AI-assisted development.</p></article><article><time>SkillVex</time><h3>Advanced Java</h3><p>OOP, collections, exception handling and multithreading.</p></article></div></div>
-    <div class="marquee cards reverse"><div class="belt"><article><time>October 2025</time><h3>RV College Ideathon</h3><p>Certificate of participation, Bangalore.</p></article><article><time>October 2025</time><h3>AI for Future Workforce</h3><p>Workshop certificate of participation.</p></article><article><time>National level</time><h3>Hackathons</h3><p>Active participant in AI, ML and full-stack hackathons.</p></article></div></div>
+    <ul class="cert-grid">
+      <li><button type="button" class="cert" data-full="assets/certs/hackfusion.jpg" data-name="HackFusion 2K25 Hackathon">
+        <img src="assets/certs/hackfusion.jpg" alt="" loading="lazy"><span><b>HackFusion 2K25 Hackathon</b><small>AGM Rural College of Engineering, May 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/python-nitk.jpg" data-name="Python Programming Workshop">
+        <img src="assets/certs/python-nitk.jpg" alt="" loading="lazy"><span><b>Python Programming Workshop</b><small>Remarkskill, NITK Surathkal, March 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/sih-2025.jpg" data-name="Smart India Hackathon (Internal)">
+        <img src="assets/certs/sih-2025.jpg" alt="" loading="lazy"><span><b>Smart India Hackathon (Internal)</b><small>BIET Davanagere, September 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/ideathon-rvu.jpg" data-name="Kalpavikas 1.0 Ideathon">
+        <img src="assets/certs/ideathon-rvu.jpg" alt="" loading="lazy"><span><b>Kalpavikas 1.0 Ideathon</b><small>RV University, October 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/core-java-dsa.jpg" data-name="Core Java and DSA">
+        <img src="assets/certs/core-java-dsa.jpg" alt="" loading="lazy"><span><b>Core Java and DSA</b><small>SkillVex, May 2026</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/advanced-java.jpg" data-name="Advanced Java with OOP">
+        <img src="assets/certs/advanced-java.jpg" alt="" loading="lazy"><span><b>Advanced Java with OOP</b><small>SkillVex, November 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/genai-mastermind.jpg" data-name="Generative AI Mastermind">
+        <img src="assets/certs/genai-mastermind.jpg" alt="" loading="lazy"><span><b>Generative AI Mastermind</b><small>Outskill</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/ai-tools.jpg" data-name="AI Tools and ChatGPT Workshop">
+        <img src="assets/certs/ai-tools.jpg" alt="" loading="lazy"><span><b>AI Tools and ChatGPT Workshop</b><small>be10x, November 2025</small></span><em>View</em>
+      </button></li>
+      <li><button type="button" class="cert" data-full="assets/certs/ibm-ai.jpg" data-name="Getting Started with AI">
+        <img src="assets/certs/ibm-ai.jpg" alt="" loading="lazy"><span><b>Getting Started with AI</b><small>IBM SkillsBuild, February 2026</small></span><em>View</em>
+      </button></li>
+    </ul>
   </section>
 
   <section class="sheet light contact" id="contact">
@@ -173,7 +253,7 @@
   <footer>
     <div class="foot-grid">
       <p class="foot-name shine">Vaishnavi S H</p>
-      <p><a href="https://www.linkedin.com/in/vaishnavi-s-h-58813b372/" target="_blank" rel="noopener">LinkedIn</a><br><a href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Resume</a></p>
+      <p><a href="https://www.linkedin.com/in/vaishnavi-s-h-58813b372/" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://github.com/VaishnaviSH2005" target="_blank" rel="noopener">GitHub</a><br><a href="resume.pdf" download="Vaishnavi_S_H_Resume.pdf">Download resume</a><br><a href="resume.pdf" target="_blank" rel="noopener">View resume</a></p>
       <p>Bengaluru, Karnataka<br>English, Kannada, Hindi</p>
     </div>
     <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -184,12 +264,17 @@
   <h2 id="quickTitle">Vaishnavi in 30 seconds</h2>
   <dl>
     <dt>Studying</dt><dd>B.E. AI and ML, 9.0 CGPA, graduating 2027</dd>
-    <dt>Working</dt><dd>Full Stack Developer Intern at HellCraftTech, previously AI Engineer Intern there</dd>
-    <dt>Built</dt><dd>A school ERP (web and mobile) and a cash flow risk agent for small businesses</dd>
+    <dt>Working</dt><dd>Full Stack Developer Intern and Team Lead at <a class="company" href="https://hellcraft.in/" target="_blank" rel="noopener">HellCraftTech</a>, previously AI Engineer Intern there</dd>
+    <dt>Built</dt><dd>CafeSync (café software), Clinic Scribe (AI clinical notes), a school ERP and a cash flow risk agent</dd>
     <dt>Knows</dt><dd>Python, TypeScript, Java, Next.js, React Native, Node.js, PostgreSQL, Scikit-Learn, RAG</dd>
     <dt>Email</dt><dd><a href="mailto:vaishnavish0956@gmail.com">vaishnavish0956@gmail.com</a></dd>
   </dl>
   <form method="dialog"><button class="pill">Close</button></form>
+</dialog>
+
+<dialog id="viewer" aria-labelledby="viewerName">
+  <div class="viewer-top"><h2 id="viewerName"></h2><form method="dialog"><button class="close">Close</button></form></div>
+  <img id="viewerImg" alt="">
 </dialog>
 
 <script src="app.js"></script>

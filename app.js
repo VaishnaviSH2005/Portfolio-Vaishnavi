@@ -200,6 +200,8 @@
   const places = {
     'AI Engineer Intern': ['Next.js', 'React', 'React Native', 'Node.js', 'REST APIs', 'OpenCV', 'Scikit-Learn', 'Pandas', 'Embeddings', 'Vector Search', 'RAG', 'LLM APIs'],
     'Full Stack Intern': ['Supabase', 'Microservices'],
+    'CafeSync': ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
+    'Clinic Scribe': ['Next.js', 'FastAPI', 'PostgreSQL', 'Python', 'LLM APIs'],
     'School ERP': ['Next.js', 'PostgreSQL', 'NextAuth', 'React Native', 'Expo'],
     'MSME Finance Agent': ['Python', 'Scikit-Learn', 'Pandas', 'FastAPI', 'REST APIs']
   };
@@ -247,27 +249,114 @@
     $('#' + id).append(belt);
   });
 
-  /* ---------- certificate rows loop without a seam ---------- */
-  $$('.cards .belt').forEach(belt => [...belt.children].forEach(card => {
-    const copy = card.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    belt.append(copy);
-  }));
+  /* ---------- CafeSync: order, kitchen, bill ---------- */
+  const order = new Map(), steps = ['Start cooking', 'Mark ready', 'Mark served', 'Served'];
+  let step = 0;
+  const rupees = v => '₹' + v.toFixed(2);
+  function drawOrder() {
+    const items = [...order];
+    $('#ticket').innerHTML = items.length
+      ? items.map(([name, i]) => `<li><span>${i.qty} × ${name}</span><em>${['New', 'Cooking', 'Ready', 'Served'][step]}</em></li>`).join('')
+      : '<li>Tap a dish to send an order.</li>';
+    const total = items.reduce((sum, [, i]) => sum + i.qty * i.price, 0);
+    $('#sub').textContent = rupees(total);
+    $('#cgst').textContent = $('#sgst').textContent = rupees(total * .025);
+    $('#total').textContent = rupees(total * 1.05);
+    $('#advance').textContent = steps[step];
+    $('#advance').disabled = !items.length || step === 3;
+  }
+  $$('#menu button').forEach(b => b.onclick = () => {
+    if (step === 3) order.clear();
+    step = 0;
+    const name = b.firstChild.textContent.trim();
+    const item = order.get(name) ?? { qty: 0, price: +b.dataset.price };
+    item.qty++;
+    order.set(name, item);
+    drawOrder();
+  });
+  $('#advance').onclick = () => { step++; drawOrder(); };
+  drawOrder();
 
-  /* ---------- scroll: stacking project cards and the about text ---------- */
-  const cards = $$('.card');
+  /* ---------- Clinic Scribe: conversation to note ---------- */
+  const talk = $$('#talk li'), parts = $$('#soap dd'), writeBtn = $('#write');
+  writeBtn.onclick = () => {
+    writeBtn.disabled = true;
+    parts.forEach(d => d.classList.remove('on'));
+    talk.forEach((li, i) => setTimeout(() => {
+      talk.forEach(l => l.classList.toggle('on', l === li));
+      parts[i].classList.add('on');
+      if (i === talk.length - 1) { writeBtn.disabled = false; writeBtn.textContent = 'Write it again'; }
+    }, calm ? 0 : i * 800));
+  };
+
+  /* ---------- certificates: tap a card to see it full size ---------- */
+  const viewer = $('#viewer'), viewerImg = $('#viewerImg');
+  $$('button.cert').forEach(card => card.onclick = () => {
+    viewerImg.src = card.dataset.full;
+    viewerImg.alt = card.dataset.name + ' certificate';
+    $('#viewerName').textContent = card.dataset.name;
+    viewer.showModal();
+  });
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+
+  /* ---------- project stack: each card leaves its number and title showing ---------- */
+  const deck = $('.deck'), cards = $$('.card', deck);
+  const STRIP = 58, FIRST = 16;
+  let folding = false;
+  cards.forEach((card, i) => {
+    const head = $('header', card), title = $('h3', card);
+    const body = document.createElement('div'), inner = document.createElement('div');
+    body.className = 'body';
+    inner.append(...[...card.children].filter(el => el !== head));
+    body.append(inner); card.append(body);
+    const open = document.createElement('button');
+    open.type = 'button'; open.className = 'opener'; open.textContent = title.textContent;
+    title.replaceChildren(open);
+    head.onclick = e => { if (!e.target.closest('a')) openCard(i); };
+  });
+  function setOpen(i) {
+    cards.forEach((c, k) => {
+      c.classList.toggle('open', k === i);
+      $('.opener', c).setAttribute('aria-expanded', k === i);
+    });
+  }
+  function openCard(i) {
+    const behaviour = calm ? 'auto' : 'smooth';
+    if (folding) {
+      setOpen(cards[i].classList.contains('open') ? -1 : i);
+      // wait for the other card to finish closing before lining this one up
+      setTimeout(() => cards[i].scrollIntoView({ behavior: behaviour, block: 'start' }), calm ? 0 : 520);
+      return;
+    }
+    // measure where the card sits when nothing is stuck, then scroll there
+    deck.classList.add('measuring');
+    const y = cards[i].getBoundingClientRect().top + scrollY;
+    deck.classList.remove('measuring');
+    const zoom = +cards[i].style.zoom || 1;
+    scrollTo({ top: y - (FIRST + i * STRIP) * zoom, behavior: behaviour });
+  }
   function placeCards() {
-    cards.forEach((c, i) => c.style.top = Math.min(32 + i * 26, innerHeight - c.offsetHeight - 16) + 'px');
+    deck.classList.remove('fold');
+    cards.forEach(c => c.style.cssText = '');
+    const tallest = Math.max(...cards.map(c => c.offsetHeight));
+    // shrink to fit short laptop screens; phones get tap-to-open instead
+    const zoom = Math.min(1, (innerHeight - 8) / (FIRST + (cards.length - 1) * STRIP + tallest));
+    folding = innerWidth <= 760 || zoom < .66;
+    deck.classList.toggle('fold', folding);
+    if (folding) { if (!$('.card.open', deck)) setOpen(0); return; }
+    cards.forEach((c, i) => {
+      c.classList.remove('open');
+      $('.opener', c).removeAttribute('aria-expanded');
+      c.style.zoom = zoom;
+      c.style.height = tallest + 'px';
+      c.style.top = FIRST + i * STRIP + 'px';
+      // equal reach, so every strip leaves the screen together at the end
+      c.style.marginBottom = (cards.length - 1 - i) * STRIP + 'px';
+    });
   }
   let queued = false;
   function frame() {
     queued = false;
-    cards.slice(0, -1).forEach((c, i) => {
-      const next = cards[i + 1].getBoundingClientRect().top;
-      const cover = calm ? 0 : clamp((innerHeight - next) / innerHeight);
-      c.style.scale = 1 - .07 * cover;
-      c.style.filter = cover ? `brightness(${1 - .4 * cover})` : '';
-    });
     const r = ink.getBoundingClientRect();
     const lit = calm ? words.length : clamp((innerHeight * .9 - r.top) / (r.height + innerHeight * .25)) * words.length;
     words.forEach((w, i) => w.classList.toggle('lit', i < lit));
